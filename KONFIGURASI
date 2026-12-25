@@ -1,1 +1,58 @@
+​1. Atur IP WAN & LAN di Winbox
+​Di R-HQ:
+​Buka menu IP → Addresses, klik +, masukkan 203.0.113.1/24 pada interface ether1, lalu klik OK.
+​Klik + lagi, masukkan 192.168.10.1/24 pada interface ether2, lalu klik OK.
+​Buka IP → Routes, klik +, isi Dst. Address = 0.0.0.0/0 dan Gateway = 203.0.113.254, lalu klik OK.
+​Di R-Branch:
+​Buka menu IP → Addresses, klik +, masukkan 198.51.100.1/24 pada interface ether1, lalu klik OK.
+​Klik + lagi, masukkan 192.168.20.1/24 pada interface ether2, lalu klik OK.
+​Buka IP → Routes, klik +, isi Dst. Address = 0.0.0.0/0 dan Gateway = 198.51.100.254, lalu klik OK.
 
+​2. Buat Interface WireGuard & Pasang IP Tunnel
+​Di R-HQ:
+​Buka menu WireGuard (di panel kiri), pastikan di tab Interfaces, klik +.
+​Isi Name = wg-hq dan Listen Port = 13231, lalu klik OK.
+​Klik dua kali interface wg-hq untuk menyalin nilai Public Key.
+​Masuk ke IP → Addresses, klik +, isi Address = 10.10.10.1/30 dan Interface = wg-hq, lalu klik OK.
+​Di R-Branch:
+​Buka menu WireGuard → tab Interfaces, klik +.
+​Isi Name = wg-branch dan Listen Port = 13231, lalu klik OK.
+​Klik dua kali interface wg-branch untuk menyalin nilai Public Key.
+​Masuk ke IP → Addresses, klik +, isi Address = 10.10.10.2/30 dan Interface = wg-branch, lalu klik OK.
+
+​3. Daftarkan Peer di Masing-Masing Router
+​Di R-HQ:
+​Buka menu WireGuard → tab Peers, klik +.
+​Interface: wg-hq
+​Public Key: tempel Public Key milik wg-branch
+​Endpoint: 198.51.100.1
+​Endpoint Port: 13231
+​Allowed Address: masukkan 10.10.10.2/32 lalu tambahkan 192.168.20.0/24 (di RouterOS v7 bisa dipisah koma atau baris baru di kolom Allowed Address)
+​Persistent Keepalive: 25s (atau 25), lalu klik OK.
+​Di R-Branch:
+​Buka menu WireGuard → tab Peers, klik +.
+​Interface: wg-branch
+​Public Key: tempel Public Key milik wg-hq
+​Endpoint: 203.0.113.1
+​Endpoint Port: 13231
+​Allowed Address: 10.10.10.1/32 dan 192.168.10.0/24
+​Persistent Keepalive: 25s (atau 25), lalu klik OK.
+
+​4. Tambah Static Route Antar LAN
+​Di R-HQ:
+​Buka IP → Routes, klik +.
+​Dst. Address: 192.168.20.0/24
+​Gateway: 10.10.10.2, lalu klik OK.
+​Di R-Branch:
+​Buka IP → Routes, klik +.
+​Dst. Address: 192.168.10.0/24
+​Gateway: 10.10.10.1, lalu klik OK.
+
+​5. Firewall (Jika Ada Aturan Drop)
+​Jika kamu memakai drop rule di firewall, buka IP → Firewall → Filter Rules, klik +, dan buat aturan berikut di kedua router:
+​Chain: input, Protocol: 17 (udp), Dst. Port: 13231, Action: accept (agar handshake WireGuard masuk).
+​Chain: forward, Src. Address: 192.168.10.0/24, Dst. Address: 192.168.20.0/24, Action: accept.
+​Chain: forward, Src. Address: 192.168.20.0/24, Dst. Address: 192.168.10.0/24, Action: accept.
+​6. Cek Handshake di Winbox & Uji Ping
+​1. Di salah satu router, buka WireGuard → Peers dan geser/lihat kolom Last Handshake serta Rx / Tx. Jika sudah muncul waktu handshake dan paket bergerak, tunnel aktif.
+​2. Atur IP PC-HQ (192.168.10.10/24, gateway 192.168.10.1) dan PC-Branch (192.168.20.10/24, gateway 192.168.20.1), lalu coba ping 192.168.20.10 dari PC-HQ
