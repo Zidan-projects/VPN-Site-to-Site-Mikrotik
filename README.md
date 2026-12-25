@@ -1,7 +1,7 @@
 # VPN-Site-to-Site-Mikrotik
 Projek akhir semester 1 kelas 11-TJKT, mata pelajaran Mikrotik.
 
-# <p align="center"><img src="logo-vpn-project.png" alt="VPN Site-to-Site Project Logo" width="100"></p>
+# <p align="center"><img src="VPN-site-to-site.png" alt="VPN Site-to-Site Project Logo" width="100"></p>
 
 <h1 align="center">🛡️ Proyek Simulasi VPN Site-to-Site (HQ ↔ Branch) 🌐</h1>
 
@@ -23,8 +23,6 @@ Proyek ini sangat cocok untuk media pembelajaran jaringan, persiapan ujian serti
 ---
 
 ## 🛠️ Spesifikasi & Perangkat
-
-<p align="center"><img src="wireguard-logo.png" alt="WireGuard Logo" width="80"></p>
 
 Proyek ini menggunakan kombinasi perangkat keras (simulasi) dan perangkat lunak berikut:
 
