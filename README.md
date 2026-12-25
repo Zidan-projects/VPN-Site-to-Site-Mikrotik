@@ -41,7 +41,7 @@ Proyek ini menggunakan kombinasi perangkat keras (simulasi) dan perangkat lunak 
 
 Berikut adalah representasi visual dari topologi yang dibangun dalam GNS3:
 
-<p align="center"><img src="topologi-vpn-gns3.png" alt="Diagram Topologi VPN Site to Site Berwarna di GNS3" width="800"></p>
+<p align="center"><img src="VPN-site-to-site.png" alt="Diagram Topologi VPN Site to Site Berwarna di GNS3" width="800"></p>
 
 > **Catatan:** Diagram ini menunjukkan bagaimana semua komponen terhubung, termasuk alamat IP segmen LAN, WAN, dan Tunnel WireGuard.
 
